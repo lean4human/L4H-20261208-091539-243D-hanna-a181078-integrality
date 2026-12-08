@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "L(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n+k-1}\\frac{x^{n+k}}{n},",
+      "id": "logarithm",
+      "lean_fragment": "(((n + k - 1).choose k : ℕ) : ℚ) ^ (n + k - 1) / (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad A(x)=\\exp(L(x)).",
+      "id": "formal-exponential",
+      "lean_fragment": "PowerSeries.subst hannaA181078Logarithm (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that every ordinary coefficient of $A(x)$ is an integer.",
+      "id": "coefficient-integrality",
+      "lean_fragment": "∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181078Series = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f09883882c5eab21a8af2f4f24363031a3c3654b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the OEIS series over the rationals and asks for an integer representative of each ordinary coefficient.",
+      "credit": "Paul D. Hanna posed this conjecture in the OEIS entry dated October 3, 2010. The fixed TrureTuring declaration HannaA181078Integrality.result supplies the later formal proof.",
+      "motivation": "Determine which binomial-power constructions yield integer coefficients after formal exponentiation.",
+      "statement": "In $\\mathbb Q[[x]]$, define the formal power series\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n+k-1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna conjectured that every ordinary coefficient of $A(x)$ is an integer. In other words,\n\n$$\n\\forall m\\in\\mathbb N\\ \\exists z\\in\\mathbb Z,\\qquad [x^m]A(x)=\\iota(z),\n$$\n\nwhere $\\iota:\\mathbb Z\\hookrightarrow\\mathbb Q$ is the natural embedding.",
+      "title": "Paul D. Hanna’s OEIS A181078 integrality conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标在有理形式幂级数环中定义该数列，逐次要求其普通系数属于整数在有理数中的像。",
+      "credit": "Paul D. Hanna 在署期为 2010 年 10 月 3 日的 OEIS A181078 条目中提出猜想。TrureTuring 随后的固定声明 HannaA181078Integrality.result 给出了完整的形式化证明。",
+      "motivation": "研究采用二项式系数幂构造的级数在取形式指数后何时具有整数系数。",
+      "statement": "在 $\\mathbb Q[[x]]$ 中定义形式幂级数\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n+k-1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna 猜想 $A(x)$ 的每个普通系数都是整数。即\n\n$$\n\\forall m\\in\\mathbb N\\ \\exists z\\in\\mathbb Z,\\qquad [x^m]A(x)=\\iota(z),\n$$\n\n其中 $\\iota:\\mathbb Z\\hookrightarrow\\mathbb Q$ 是自然嵌入。",
+      "title": "Paul D. Hanna 关于 OEIS A181078 的整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091539-243D-hanna-a181078-integrality",
+  "review_scope": {
+    "boundary_cases": "In degree zero the logarithm has no contributing pair. For n=1 and k=0, the binomial coefficient and its zeroth power are both 1. Each fixed degree m includes all contributing indices because n+k=m forces n,k≤m.",
+    "correspondence": {
+      "conclusion": "Every ordinary coefficient of that exponential, including degree zero, equals the rational cast of an integer.",
+      "correspondence": "The diagonal filter retains exactly the source summands in each degree m. The quantified predicate tests each coefficient of the formal exponential against the image of ℤ in ℚ.",
+      "definitions": "The logarithm uses choose(n+k-1,k) raised to n+k-1, divided by n in ℚ, and contributes to degree n+k. The series is the substitution of that logarithm into the formal exponential over ℚ.",
+      "hypotheses": "The indices satisfy n ≥ 1 and k ≥ 0. Degree m ranges over all natural numbers without additional assumptions.",
+      "reviewer": "site-review-pHNEC2hgQd_TGOa5uLI-GtIrzQrBJdI3qceO4oB4tFg",
+      "scope": "The single A181078 conjecture, including degree zero and the full inner sum. A181079 gives the corresponding logarithmic sequence.",
+      "source_statement": "Paul D. Hanna, OEIS A181078, immutable revision 6, NAME, first COMMENTS line, OFFSET and AUTHOR. The NAME defines the ordinary generating function by an exponential, and the first comment conjectures that its sequence consists entirely of integers."
+    },
+    "dependencies": "Mathlib PowerSeries.Exp and PowerSeries.Substitution define the formal substitution. The vanishing constant coefficient of the logarithm makes this substitution well-defined.",
+    "domains": "Natural-number degrees and summation indices, rational formal power series, and an integer witness per coefficient.",
+    "nonvacuity": "The definitions determine a specific series with constant coefficient 1 and coefficient of x equal to 1. The target quantifies over all degrees of this series.",
+    "preparer": "site-publication-f09883882c5eab21a8af2f4f24363031a3c3654b",
+    "reviewer": "site-review-pHNEC2hgQd_TGOa5uLI-GtIrzQrBJdI3qceO4oB4tFg",
+    "source_sha256": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e",
+    "target_digest": "c19e52c97e2d568215fbd805c527c8ff9ebe82894bf0cf653475c55459221650"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181078, revision #6 (September 22, 2025), NAME and first COMMENTS line. The OFFSET begins at 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the integrality conjecture in OEIS A181078. TrureTuring proves the full conjecture in D5.S1.Recurrence.Algebraic.HannaA181078Integrality.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "f09883882c5eab21a8af2f4f24363031a3c3654b",
+    "sha256": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e"
+  },
+  "source_digest": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e",
+  "sources": {
+    "README.md": {
+      "sha256": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen Finset\n\n/-- The logarithm in A181078, collected along the diagonal of each ordinary degree. -/\nnoncomputable def hannaA181078Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (m + 1),\n        if 0 < n ∧ n + k = m then\n          (((n + k - 1).choose k : ℕ) : ℚ) ^ (n + k - 1) / (n : ℚ)\n        else 0\n\n/-- Substitute the logarithm into the rational formal exponential. -/\nnoncomputable def hannaA181078Series : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181078Logarithm (PowerSeries.exp ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181078Series = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "c19e52c97e2d568215fbd805c527c8ff9ebe82894bf0cf653475c55459221650"
+  },
+  "target_id": "proposition"
+}

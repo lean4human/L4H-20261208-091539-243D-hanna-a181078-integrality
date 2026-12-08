@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero sum has no active term. The first active pair is (1,0), which contributes 1 to degree one.",
+      "clause": "logarithm",
+      "conclusion": "The Lean logarithm gives exactly the source coefficient in each degree.",
+      "definitions": "Nat.choose computes the source binomial coefficient. The rational sum uses the exponent n+k-1 and a denominator of n.",
+      "dependencies": "PowerSeries.mk forms the ordinary series from its rational coefficients. The finite ranges are valid because n+k=m.",
+      "hypotheses": "The filter n>0 ensures a nonzero rational denominator and n+k≥1.",
+      "nonvacuity": "Every m≥1 permits (m,0), and the degree-one coefficient is 1.",
+      "quantifiers": "For each natural m, sum the pairs of natural numbers with n≥1, k≥0 and n+k=m.",
+      "scope_and_credit": "This is Hanna’s A181078 NAME, with the exponent n+k-1 used for every contributing pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Its coefficient in degree zero is 1.",
+      "clause": "formal-exponential",
+      "conclusion": "The resulting series is the ordinary generating function exp(L(x)) specified in the source.",
+      "definitions": "PowerSeries.subst uses the logarithm as its first argument and the rational formal exponential as its second.",
+      "dependencies": "Mathlib supplies the formal exponential and substitution and their constant-coefficient identities.",
+      "hypotheses": "The logarithm has zero constant coefficient, which permits formal substitution.",
+      "nonvacuity": "The degree-one coefficient is 1 since the linear term of exp is the identity and L starts with x.",
+      "quantifiers": "The exponential is applied to the single formal series specified by the NAME.",
+      "scope_and_credit": "The formal exponential is part of Hanna’s NAME, with no analytic convergence assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OFFSET starts at 0 and the witness in degree zero is 1.",
+      "clause": "coefficient-integrality",
+      "conclusion": "All coefficients of the specified series lie in the image of the integers.",
+      "definitions": "PowerSeries.coeff m extracts the ordinary coefficient and the cast of z is the canonical ℤ-to-ℚ map.",
+      "dependencies": "The conclusion uses the two preceding definitions. The later TrureTuring proof verifies exactly this proposition.",
+      "hypotheses": "There are no additional hypotheses or restrictions on the degree.",
+      "nonvacuity": "The statement applies to a defined rational series in every degree.",
+      "quantifiers": "For every m:ℕ there exists z:ℤ, where the witness may depend on m.",
+      "scope_and_credit": "Paul D. Hanna posed this conjecture in the OEIS entry dated October 3, 2010. The fixed TrureTuring declaration HannaA181078Integrality.result supplies the later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fa5649b8d16974fa3643dc8c1d2c074c5eede3b345eac8855dfeae0db6b86ba",
+  "repository": "lean4human/L4H-20261208-091539-243D-hanna-a181078-integrality",
+  "reviewer_operation": "site-review-pHNEC2hgQd_TGOa5uLI-GtIrzQrBJdI3qceO4oB4tFg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul D. Hanna, OEIS A181078, immutable revision 6, NAME, first COMMENTS line, OFFSET and AUTHOR. The complete conjecture occupies the first COMMENTS line. The NAME fixes the logarithm and its formal exponential, and the OFFSET includes degree zero. The three clauses cover the full generating series and the all-degree integrality question. The A181079 formula is m times the degree-m coefficient of the same logarithm. A181074 and A181076 have different exponents and A181070, A181080 and A181082 have bounded inner sums. Paul D. Hanna posed this conjecture in the OEIS entry dated October 3, 2010. The fixed TrureTuring declaration HannaA181078Integrality.result supplies the later formal proof.",
+  "source_digest": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该级数检验有理形式指数的整系数性质，其中对数的二项式系数幂的指数同时依赖两个求和指标。"
         }
       },
+      "review": {
+        "boundary_cases": "In degree zero the logarithm has no contributing pair. For n=1 and k=0, the binomial coefficient and its zeroth power are both 1. Each fixed degree m includes all contributing indices because n+k=m forces n,k≤m.",
+        "correspondence": {
+          "conclusion": "Every ordinary coefficient of that exponential, including degree zero, equals the rational cast of an integer.",
+          "correspondence": "The diagonal filter retains exactly the source summands in each degree m. The quantified predicate tests each coefficient of the formal exponential against the image of ℤ in ℚ.",
+          "definitions": "The logarithm uses choose(n+k-1,k) raised to n+k-1, divided by n in ℚ, and contributes to degree n+k. The series is the substitution of that logarithm into the formal exponential over ℚ.",
+          "hypotheses": "The indices satisfy n ≥ 1 and k ≥ 0. Degree m ranges over all natural numbers without additional assumptions.",
+          "reviewer": "site-review-pHNEC2hgQd_TGOa5uLI-GtIrzQrBJdI3qceO4oB4tFg",
+          "scope": "The single A181078 conjecture, including degree zero and the full inner sum. A181079 gives the corresponding logarithmic sequence.",
+          "source_statement": "Paul D. Hanna, OEIS A181078, immutable revision 6, NAME, first COMMENTS line, OFFSET and AUTHOR. The NAME defines the ordinary generating function by an exponential, and the first comment conjectures that its sequence consists entirely of integers."
+        },
+        "dependencies": "Mathlib PowerSeries.Exp and PowerSeries.Substitution define the formal substitution. The vanishing constant coefficient of the logarithm makes this substitution well-defined.",
+        "domains": "Natural-number degrees and summation indices, rational formal power series, and an integer witness per coefficient.",
+        "evidence": {
+          "audit_sha256": "f0b71777cf6bd4fb340ab239ae6acf273cfe1a864188a5bd567148f38fc73b32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fa5649b8d16974fa3643dc8c1d2c074c5eede3b345eac8855dfeae0db6b86ba"
+        },
+        "nonvacuity": "The definitions determine a specific series with constant coefficient 1 and coefficient of x equal to 1. The target quantifies over all degrees of this series.",
+        "preparer": "site-publication-f09883882c5eab21a8af2f4f24363031a3c3654b",
+        "reviewer": "site-review-pHNEC2hgQd_TGOa5uLI-GtIrzQrBJdI3qceO4oB4tFg",
+        "source_sha256": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e",
+        "target_digest": "c19e52c97e2d568215fbd805c527c8ff9ebe82894bf0cf653475c55459221650"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f09883882c5eab21a8af2f4f24363031a3c3654b",
         "sha256": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c19e52c97e2d568215fbd805c527c8ff9ebe82894bf0cf653475c55459221650"
     }
   }
