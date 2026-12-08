@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091539-243D-hanna-a181078-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In $\\mathbb Q[[x]]$, define the formal power series\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n+k-1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna conjectured that every ordinary coefficient of $A(x)$ is an integer. In other words,\n\n$$\n\\forall m\\in\\mathbb N\\ \\exists z\\in\\mathbb Z,\\qquad [x^m]A(x)=\\iota(z),\n$$\n\nwhere $\\iota:\\mathbb Z\\hookrightarrow\\mathbb Q$ is the natural embedding.",
+          "title": "Paul D. Hanna’s OEIS A181078 integrality conjecture",
+          "value": "This series tests integrality of a rational formal exponential whose logarithm uses binomial powers with exponents depending on both summation indices."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb Q[[x]]$ 中定义形式幂级数\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{n+k-1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nPaul D. Hanna 猜想 $A(x)$ 的每个普通系数都是整数。即\n\n$$\n\\forall m\\in\\mathbb N\\ \\exists z\\in\\mathbb Z,\\qquad [x^m]A(x)=\\iota(z),\n$$\n\n其中 $\\iota:\\mathbb Z\\hookrightarrow\\mathbb Q$ 是自然嵌入。",
+          "title": "Paul D. Hanna 关于 OEIS A181078 的整系数猜想",
+          "value": "该级数检验有理形式指数的整系数性质，其中对数的二项式系数幂的指数同时依赖两个求和指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181078, revision #6 (September 22, 2025), NAME and first COMMENTS line. The OFFSET begins at 0.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the integrality conjecture in OEIS A181078. TrureTuring proves the full conjecture in D5.S1.Recurrence.Algebraic.HannaA181078Integrality.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "f09883882c5eab21a8af2f4f24363031a3c3654b",
+        "sha256": "3b44fdc246429183b91dde8257fad5632386109424aa138cd7ef7a4e8a03d63e"
+      },
+      "state": "preparing",
+      "target_digest": "c19e52c97e2d568215fbd805c527c8ff9ebe82894bf0cf653475c55459221650"
+    }
+  }
 }
